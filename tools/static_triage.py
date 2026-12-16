@@ -10,7 +10,6 @@ import re
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
 
 API_CAPABILITIES: dict[str, tuple[str, str, tuple[str, ...]]] = {
     "clipboard_hijack": (
