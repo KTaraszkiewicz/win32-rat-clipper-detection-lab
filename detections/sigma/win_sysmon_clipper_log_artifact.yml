@@ -1,0 +1,29 @@
+title: Plaintext Activity Log Creation by Suspicious User Binary (client_log.txt)
+id: 9b21f404-12a8-4f66-8d19-28b4c9e20002
+status: experimental
+description: >-
+  Detects creation of client_log.txt outside trusted system or developer IDE
+  directories, corresponding to the hardcoded local audit trail produced by
+  the Win32 RAT clipper client.
+author: Krzysztof Taraszkiewicz
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1074/001/
+tags:
+  - attack.collection
+  - attack.t1074.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    EventID: 11
+    TargetFilename|endswith: '\client_log.txt'
+  filter_system_dirs:
+    Image|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Program Files\'
+  condition: selection and not filter_system_dirs
+falsepositives:
+  - Legitimate legacy thick-client applications writing local debug logs named client_log.txt
+level: medium

@@ -1,0 +1,35 @@
+title: Suspicious Clipboard Modification by Non-Standard Process
+id: 41a90c7c-8e13-4b5e-b6a1-5c9e8d310003
+status: experimental
+description: >-
+  Detects Sysmon Event ID 24 (ClipboardChange) triggered by processes outside
+  standard desktop shell, remote desktop, browser, or editor binaries—indicative
+  of clipboard hijacker (IBAN/crypto clipper) activity.
+author: Krzysztof Taraszkiewicz
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1115/
+  - https://attack.mitre.org/techniques/T1565/
+tags:
+  - attack.collection
+  - attack.t1115
+  - attack.impact
+  - attack.t1565
+logsource:
+  category: clipboard_capture
+  product: windows
+detection:
+  selection:
+    EventID: 24
+  filter_trusted_apps:
+    Image|endswith:
+      - '\explorer.exe'
+      - '\rdpclip.exe'
+      - '\Code.exe'
+      - '\chrome.exe'
+      - '\msedge.exe'
+      - '\firefox.exe'
+  condition: selection and not filter_trusted_apps
+falsepositives:
+  - Password managers, screenshot utilities, or clipboard history tools not yet added to the baseline allowlist
+level: high

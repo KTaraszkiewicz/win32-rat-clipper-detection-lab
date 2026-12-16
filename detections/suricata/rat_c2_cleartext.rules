@@ -1,0 +1,10 @@
+# Suricata 7 IDS Rules for Win32 RAT & IBAN Clipper Cleartext TCP C2
+# Author: Krzysztof Taraszkiewicz | MITRE ATT&CK: T1095, T1071, T1115, T1005
+
+alert tcp any any -> any any (msg:"BLUE-TEAM Win32 RAT Cleartext C2 Handshake (CLIENT_CONNECT)"; flow:established,to_server; content:"CLIENT_CONNECT:"; depth:64; classtype:trojan-activity; sid:9001001; rev:1; metadata:mitre_tactic_id TA0011, mitre_technique_id T1095;)
+
+alert tcp any any -> any any (msg:"BLUE-TEAM Win32 RAT Periodic 20s C2 Beacon (HEARTBEAT)"; flow:established,to_server; content:"HEARTBEAT:"; depth:64; classtype:trojan-activity; sid:9001002; rev:1; metadata:mitre_tactic_id TA0011, mitre_technique_id T1095;)
+
+alert tcp any any -> any any (msg:"BLUE-TEAM Win32 Clipper Activation Command (CLIPBOARD_START)"; flow:established,to_client; content:"CLIPBOARD_START "; depth:64; classtype:trojan-activity; sid:9001003; rev:1; metadata:mitre_tactic_id TA0009, mitre_technique_id T1115;)
+
+alert tcp any any -> any any (msg:"BLUE-TEAM Win32 RAT Cleartext File Exfiltration Marker"; flow:established,to_server; content:"===FILE BEGIN:"; depth:128; classtype:trojan-activity; sid:9001004; rev:1; metadata:mitre_tactic_id TA0009, mitre_technique_id T1005;)

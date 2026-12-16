@@ -1,0 +1,18 @@
+[
+  {
+    "name": "c2_handshake",
+    "payload": "CLIENT_CONNECT:LAB-WIN10_analyst_1734380000"
+  },
+  {
+    "name": "c2_heartbeat",
+    "payload": "HEARTBEAT:LAB-WIN10_analyst_1734380020"
+  },
+  {
+    "name": "clipboard_command",
+    "payload": "CLIPBOARD_START PL12345678901234567890123456"
+  },
+  {
+    "name": "file_exfil",
+    "payload": "===FILE BEGIN: C:\\Users\\analyst\\notes.txt===\nsecret\n===FILE END==="
+  }
+]

@@ -1,0 +1,37 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,IMPHASH</HashAlgorithms>
+  <CheckRevocation>false</CheckRevocation>
+  <EventFiltering>
+    <!-- Event ID 1: Process Creation -->
+    <RuleGroup name="ProcessCreate_Lab" groupRelation="or">
+      <ProcessCreate onmatch="include">
+        <Image condition="contains">\Users\</Image>
+        <Image condition="contains">\Temp\</Image>
+        <CommandLine condition="contains">klient</CommandLine>
+      </ProcessCreate>
+    </RuleGroup>
+
+    <!-- Event ID 3: Network Connection (Raw TCP C2 Port 10000) -->
+    <RuleGroup name="NetworkConnect_Lab" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <DestinationPort condition="is">10000</DestinationPort>
+        <DestinationIp condition="is">127.0.0.1</DestinationIp>
+      </NetworkConnect>
+    </RuleGroup>
+
+    <!-- Event ID 11: FileCreate (Plaintext RAT log artifact) -->
+    <RuleGroup name="FileCreate_Lab" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="end with">client_log.txt</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+
+    <!-- Event ID 24: ClipboardChange (IBAN Clipper Monitoring) -->
+    <RuleGroup name="ClipboardChange_Lab" groupRelation="or">
+      <ClipboardChange onmatch="exclude">
+        <Image condition="end with">\explorer.exe</Image>
+        <Image condition="end with">\rdpclip.exe</Image>
+      </ClipboardChange>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

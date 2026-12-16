@@ -1,0 +1,29 @@
+[
+  {
+    "EventID": 3,
+    "Initiated": "true",
+    "DestinationPort": 10000,
+    "DestinationIp": "10.0.0.5",
+    "Image": "C:\\Program Files\\NodeJS\\node.exe"
+  },
+  {
+    "EventID": 3,
+    "Initiated": "true",
+    "DestinationPort": 443,
+    "DestinationIp": "151.101.1.69",
+    "Image": "C:\\Users\\analyst\\AppData\\Local\\Programs\\curl.exe"
+  },
+  {
+    "EventID": 11,
+    "TargetFilename": "C:\\Program Files\\App\\client_log.txt",
+    "Image": "C:\\Program Files\\App\\service.exe"
+  },
+  {
+    "EventID": 24,
+    "Image": "C:\\Windows\\explorer.exe"
+  },
+  {
+    "EventID": 24,
+    "Image": "C:\\Windows\\System32\\rdpclip.exe"
+  }
+]

@@ -1,0 +1,48 @@
+name: Detection-as-Code CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  detection-ci:
+    name: Validate YARA, Sigma, Suricata & Static Triage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install YARA CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yara
+
+      - name: Verify YARA rules against sample (TP) and benign baseline (FP)
+        run: |
+          tp_hits=$(yara detections/yara/win32_rat_clipper.yar sample/src/klient.cpp)
+          echo "$tp_hits"
+          echo "$tp_hits" | grep -q "Win32_RAT_IBAN_Clipper_Protocol"
+          echo "$tp_hits" | grep -q "Win32_Clipboard_Hijacker_API_Heuristic"
+          fp_hits=$(yara detections/yara/win32_rat_clipper.yar tests/fixtures/benign_cpp_sample.cpp)
+          test -z "$fp_hits"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff & pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+
+      - name: Run ruff lint
+        run: ruff check tools tests
+
+      - name: Run offline Detection-as-Code validator
+        run: python -m tools.detection_validator
+
+      - name: Run pytest suite
+        run: pytest -v

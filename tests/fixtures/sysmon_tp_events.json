@@ -1,0 +1,18 @@
+[
+  {
+    "EventID": 3,
+    "Initiated": "true",
+    "DestinationPort": 10000,
+    "DestinationIp": "127.0.0.1",
+    "Image": "C:\\Users\\analyst\\Desktop\\lab\\klient.exe"
+  },
+  {
+    "EventID": 11,
+    "TargetFilename": "C:\\Users\\analyst\\Desktop\\lab\\client_log.txt",
+    "Image": "C:\\Users\\analyst\\Desktop\\lab\\klient.exe"
+  },
+  {
+    "EventID": 24,
+    "Image": "C:\\Users\\analyst\\AppData\\Local\\Temp\\svchost_update.exe"
+  }
+]

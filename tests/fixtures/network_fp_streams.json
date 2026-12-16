@@ -1,0 +1,10 @@
+[
+  {
+    "name": "normal_http_get",
+    "payload": "GET /api/v1/health HTTP/1.1\r\nHost: internal.corp\r\nUser-Agent: curl/8.5\r\n\r\n"
+  },
+  {
+    "name": "normal_ssh_banner",
+    "payload": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13"
+  }
+]

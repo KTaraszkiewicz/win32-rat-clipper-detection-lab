@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Compiled binaries & lab artifacts
+*.exe
+*.o
+*.obj
+*.dll
+*.pdb
+*.pcap
+*.pcapng
+*.evtx
+client_log.txt
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

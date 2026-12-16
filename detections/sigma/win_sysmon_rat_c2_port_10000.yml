@@ -1,0 +1,35 @@
+title: Outbound Raw TCP C2 Connection on Port 10000 from User-Writable Path
+id: 6d38b91e-7c54-4a2b-9a2e-3b47e18f0001
+status: experimental
+description: >-
+  Detects outbound TCP network connections initiated on non-standard port 10000
+  from binaries located in user-writable directories, matching the raw Winsock
+  C2 beacon behavior observed in the Win32 RAT case study.
+author: Krzysztof Taraszkiewicz
+date: 2026/12/16
+references:
+  - https://attack.mitre.org/techniques/T1095/
+tags:
+  - attack.command_and_control
+  - attack.t1095
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    EventID: 3
+    Initiated: 'true'
+    DestinationPort: 10000
+    Image|contains:
+      - '\Users\'
+      - '\Temp\'
+      - '\Downloads\'
+      - '\Desktop\'
+  filter_legit_tools:
+    Image|endswith:
+      - '\webmin.exe'
+      - '\node.exe'
+  condition: selection and not filter_legit_tools
+falsepositives:
+  - Local development servers or Webmin/custom RPC tools listening on TCP 10000
+level: high
